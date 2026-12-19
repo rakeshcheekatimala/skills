@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explorer"
+  short_description: "Map a topic, test it, and compare cost"
+  default_prompt: "Use $explorer to map this topic from the wide view through a simple proof of concept, then compare cost and paid versus open source."

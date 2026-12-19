@@ -1,0 +1,35 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skills, security hygiene, and catalog sync
+        run: node scripts/validate.mjs
+
+      - name: Verify catalog.json matches generated output
+        run: node scripts/build-catalog.mjs --check
+
+      - name: Run visual-tutor Python unit tests
+        run: python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py" -v

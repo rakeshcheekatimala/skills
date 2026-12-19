@@ -1,6 +1,6 @@
 # Authoring a lesson
 
-Create `lesson.json` beside its generated `index.html`. Put example files in a subdirectory, with documented commands relative to the lesson directory. The builder validates references and embeds data safely. It does not execute the examples, verify facts, or judge teaching quality.
+Use `<workspace>/lessons/<topic-name>/` as the lesson directory, following [the skill's output layout](../SKILL.md#keep-each-topic-in-one-output-folder). Create `lesson.json` beside its generated `index.html` and the three usage files. Put runnable example files in `examples/` and additional local assets in `assets/`, with documented commands relative to the lesson directory. The builder validates references and embeds data safely. It does not execute the examples, verify facts, or judge teaching quality.
 
 Use plain text in all content fields. The renderer inserts text as text, not HTML or Markdown. It preserves code whitespace and adds line numbers. Each concept has its own diagram and scenarios. The bundled renderer uses labeled nodes and directed edges with normalized positions; it is appropriate for flows and relationships. For other subjects, extend the renderer to use a representation that actually explains the mechanism.
 

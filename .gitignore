@@ -1,0 +1,19 @@
+# Local agent installations and editor symlinks
+.agents/
+.claude/
+.cursor/
+skills-lock.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated lessons or scratch outputs
+lessons/
+.lab-observations/
+.sessions/

@@ -1,0 +1,109 @@
+{
+  "repository": "rakeshcheekatimala/skills",
+  "website": "https://rakeshcheekatimala.space/skills",
+  "author": {
+    "name": "Rakesh Cheekatimala",
+    "github": "rakeshcheekatimala",
+    "website": "https://rakeshcheekatimala.space"
+  },
+  "thesis": {
+    "headline": "Evidence-Gated, Deterministic AI Engineering",
+    "summary": "Reusable agent skills distilled from real production work. Each skill replaces vague prompting with explicit contracts, deterministic checks, progressive disclosure, and verifiable outputs."
+  },
+  "categories": [
+    {
+      "id": "ai-systems-and-safety",
+      "label": "AI Systems & Safety",
+      "description": "Architectural workflows and trust boundaries for production agent systems."
+    },
+    {
+      "id": "thinking-and-learning",
+      "label": "Technical Thinking & Learning",
+      "description": "Structured exploration, proof-of-concept design, and first-principles visual teaching."
+    },
+    {
+      "id": "production-shipping",
+      "label": "Production Shipping",
+      "description": "Hardened deployment workflows with explicit runtime and secret boundaries."
+    },
+    {
+      "id": "writing-and-distribution",
+      "label": "Writing & Distribution",
+      "description": "Editorial craft and visual promotion without generic AI polish."
+    }
+  ],
+  "skills": {
+    "build-evidence-gated-agent-workflows": {
+      "category": "ai-systems-and-safety",
+      "order": 1,
+      "featured": true,
+      "painSolved": "Multi-agent demos fail in production when unsupported claims silently pass as results or agents trigger external side effects without a deterministic gate.",
+      "keyPrinciple": "Default to one bounded model call, enforce deterministic code gates over LLM judges, and require human approval against a verified artifact digest before side effects.",
+      "tags": ["agents", "architecture", "verification", "safety"]
+    },
+    "audit-agent-skill-packages": {
+      "category": "ai-systems-and-safety",
+      "order": 2,
+      "featured": true,
+      "painSolved": "Installing third-party SKILL.md packages blindly exposes coding agents to prompt injection, secret leakage, and unsafe scripts.",
+      "keyPrinciple": "Treat every skill package as untrusted input, separate static inspection from execution, and never promote an inconclusive scan to passed.",
+      "tags": ["security", "supply-chain", "auditing", "red-teaming"]
+    },
+    "visual-tutor": {
+      "category": "thinking-and-learning",
+      "order": 3,
+      "featured": true,
+      "painSolved": "Text walls and static summaries rarely build genuine mental models of complex mechanisms.",
+      "keyPrinciple": "Pair first-principles explanations and runnable examples on the left with synchronized animated state transitions on the right, backed by usage tracking and verification.",
+      "demoPath": "skills/visual-tutor/examples/agent-skills/index.html",
+      "tags": ["learning", "interactive", "animation", "python"]
+    },
+    "explorer": {
+      "category": "thinking-and-learning",
+      "order": 4,
+      "featured": true,
+      "painSolved": "Tech evaluations often devolve into biased vendor comparisons with invented benchmarks and no clear way to test the shortlist.",
+      "keyPrinciple": "Draw the category boundary first, classify every claim by evidence class, design a discriminating proof of concept, and close on the exact volume where paid vs. open source flips.",
+      "tags": ["architecture", "evaluation", "decision-making", "poc"]
+    },
+    "deploy-nextjs-opennext-cloudflare": {
+      "category": "production-shipping",
+      "order": 5,
+      "featured": false,
+      "painSolved": "Next.js on Cloudflare Workers breaks subtly when build-time NEXT_PUBLIC variables, Worker runtime secrets, and OpenNext bindings are conflated.",
+      "keyPrinciple": "Map every runtime boundary before editing Wrangler config, verify against current adapter docs, and capture post-deploy smoke evidence.",
+      "tags": ["nextjs", "cloudflare", "opennext", "deployment"]
+    },
+    "no-dash-style": {
+      "category": "writing-and-distribution",
+      "order": 6,
+      "featured": false,
+      "painSolved": "LLM-generated prose leans heavily on em dashes and unnecessary hyphens that make technical writing read like AI boilerplate.",
+      "keyPrinciple": "Eliminate connective dashes in prose using clearer sentence structure while strictly preserving CLI flags, paths, code, and technical identifiers.",
+      "tags": ["writing", "editing", "style"]
+    },
+    "article-poster-image": {
+      "category": "writing-and-distribution",
+      "order": 7,
+      "featured": false,
+      "painSolved": "Promoting technical writing on social feeds usually produces either generic AI stock art or misquoted headlines.",
+      "keyPrinciple": "Distill one accurate central claim without inventing figures, quote exact typography verbatim, and inspect the rendered poster for legibility before delivery.",
+      "tags": ["writing", "design", "social", "images"]
+    }
+  },
+  "caseStudies": [
+    {
+      "slug": "answerlint-maintainer",
+      "title": "AnswerLint Maintainer Skill",
+      "kind": "repo-specific-skill",
+      "summary": "A repository-scoped maintainer skill living inside AnswerLint that preserves deterministic AEO/GEO audit contracts, exit codes, zero-token TUI guarantees, and dependency supply-chain gates.",
+      "repoUrl": "https://github.com/rakeshcheekatimala/answerlint"
+    },
+    {
+      "slug": "pi-agent-lab",
+      "title": "Pi Coding Agent Internals Lab",
+      "kind": "interactive-lab",
+      "summary": "A hands-on local lab with an HTTP request observer and session inspector that demystifies the coding-agent loop from requirement to tool call, edit, test execution, and context reconstruction."
+    }
+  ]
+}

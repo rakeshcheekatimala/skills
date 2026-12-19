@@ -7,6 +7,31 @@ description: Teach a topic from first principles through advanced application wi
 
 Turn a topic, even a one-line request, into a complete learning experience. The learner should be able to explain the mechanism, build or apply an example, change it, and diagnose a failure. Deliver the lesson, not just a plan, outline, or collection of links.
 
+## Keep each topic in one output folder
+
+Store each lesson in `<workspace>/lessons/<topic-name>/`, unless the user specifies another output location. Derive a readable folder name from the topic, using lowercase words separated by hyphens; for example, `JavaScript Event Loop` becomes `lessons/javascript-event-loop/`. Resolve this directory once before starting usage tracking and use it for every lesson artifact.
+
+```text
+lessons/<topic-name>/
+├── index.html
+├── lesson.json
+├── usage-tracking.json
+├── usage-report.md
+├── usage-report.json
+├── examples/                 When runnable examples are included
+└── assets/                   When additional local assets are needed
+```
+
+Keep all five named files in this folder, including for a bespoke lesson: preserve its authored content in `lesson.json` even if a custom renderer needs a different schema. Keep supporting examples, local assets, and verification evidence inside the same topic folder. If usage telemetry is unavailable, retain the three usage files with an explicit unavailable status and reason; use null for unknown measurements, not invented counts or prices. Such fallback files are disclosures, not valid helper tracking state; initialize supported tracking separately if it later becomes available.
+
+Continue lesson follow-ups in the existing topic folder. For a separate new lesson whose topic folder already exists, use a descriptive suffix or numeric suffix rather than overwrite unrelated work. Return clickable absolute links to the topic folder, `index.html`, and `usage-report.md` when delivering the lesson.
+
+## Track lesson usage
+
+Include a usage report with each lesson. Before researching or generating it, follow [usage tracking](references/usage-tracking.md) to register the current chat turn in the lesson directory. On lesson follow-ups, register the new turn in the same tracker. This records the whole selected turn, including research, generation, verification, and reporting. Keep unrelated turns out of the tracker; do not invent a token split when one turn covers multiple lessons.
+
+Refresh the report before delivery and link it beside the lesson. Label an in-progress report as a snapshot: the final response is counted only after it is logged, so a later refresh is needed for its final total. Distinguish measured tokens, estimated credit equivalent, and actual billing. Missing telemetry or prices mean unavailable, never zero. If the host has no accessible usage records, deliver the lesson and disclose that tracking is unavailable. Playing an already generated offline lesson does not call the model; follow-up chat requests do.
+
 ## Establish the learning boundary
 
 Use the request and available context to identify the central question, the learner's starting point, and a useful application. Default to a curious beginner who can follow plain language. Define unfamiliar words before relying on them. Ask only if a missing answer materially changes the lesson, such as which platform a runnable implementation must target. Otherwise state the assumption and proceed.
@@ -35,10 +60,10 @@ Deliver foundations, intermediate, and advanced sections in a navigable artifact
 Use [the lesson format](references/lesson-format.md) and `assets/lesson-shell.html` for a self-contained HTML lesson without runtime dependencies. Author the content as JSON, then run:
 
 ```bash
-python3 <skill-dir>/scripts/build_lesson.py <lesson.json> --output <lesson-directory>/index.html
+python3 <skill-dir>/scripts/build_lesson.py <lesson-directory>/lesson.json --output <lesson-directory>/index.html
 ```
 
-Keep the JSON, runnable examples, and generated HTML together in a task-owned output directory. The shell is a starting point, not a ceiling on visual quality. For a topic that needs a different visual grammar, author a bespoke lesson in that output directory using the same teaching and verification criteria; do not modify the installed template or invent graph nodes just to satisfy its schema. A host's inline visualization feature may supplement the lesson when available; it is not required. Do not require a website account or deployment for a local lesson.
+Use the topic folder above as `<lesson-directory>` for the JSON, runnable examples, generated HTML, and usage reports. The shell is a starting point, not a ceiling on visual quality. For a topic that needs a different visual grammar, author a bespoke lesson in that output directory using the same teaching and verification criteria; do not modify the installed template or invent graph nodes just to satisfy its schema. A host's inline visualization feature may supplement the lesson when available; it is not required. Do not require a website account or deployment for a local lesson.
 
 ## Make examples honest and useful
 

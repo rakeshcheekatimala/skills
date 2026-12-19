@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "repository": "rakeshcheekatimala/skills",
+  "website": "https://rakeshcheekatimala.space/skills",
+  "author": {
+    "name": "Rakesh Cheekatimala",
+    "github": "rakeshcheekatimala",
+    "website": "https://rakeshcheekatimala.space"
+  },
+  "thesis": {
+    "headline": "Evidence-Gated, Deterministic AI Engineering",
+    "summary": "Reusable agent skills distilled from real production work. Each skill replaces vague prompting with explicit contracts, deterministic checks, progressive disclosure, and verifiable outputs."
+  },
+  "categories": [
+    {
+      "id": "ai-systems-and-safety",
+      "label": "AI Systems & Safety",
+      "description": "Architectural workflows and trust boundaries for production agent systems."
+    },
+    {
+      "id": "thinking-and-learning",
+      "label": "Technical Thinking & Learning",
+      "description": "Structured exploration, proof-of-concept design, and first-principles visual teaching."
+    },
+    {
+      "id": "production-shipping",
+      "label": "Production Shipping",
+      "description": "Hardened deployment workflows with explicit runtime and secret boundaries."
+    },
+    {
+      "id": "writing-and-distribution",
+      "label": "Writing & Distribution",
+      "description": "Editorial craft and visual promotion without generic AI polish."
+    }
+  ],
+  "skillCount": 7,
+  "skills": [
+    {
+      "slug": "build-evidence-gated-agent-workflows",
+      "name": "build-evidence-gated-agent-workflows",
+      "displayName": "Build Evidence-Gated Agent Workflows",
+      "shortDescription": "Build agents with evidence and safety gates",
+      "description": "Design, implement, or review evidence-backed agent workflows that research, verify, generate, evaluate, and request human approval before external actions. Use when building multi-step research agents, content or code generation crews, novelty and competitive analysis, autonomous pull-request workflows, or any agent that must cite sources, refuse unsupported claims, expose progress, persist typed results, and combine model judgment with deterministic safety and quality gates.",
+      "defaultPrompt": "Use $build-evidence-gated-agent-workflows to design this agent flow with typed evidence, deterministic checks, and human approval.",
+      "invocation": "auto-or-explicit",
+      "category": "ai-systems-and-safety",
+      "order": 1,
+      "featured": true,
+      "painSolved": "Multi-agent demos fail in production when unsupported claims silently pass as results or agents trigger external side effects without a deterministic gate.",
+      "keyPrinciple": "Default to one bounded model call, enforce deterministic code gates over LLM judges, and require human approval against a verified artifact digest before side effects.",
+      "tags": [
+        "agents",
+        "architecture",
+        "verification",
+        "safety"
+      ],
+      "demoPath": null,
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill build-evidence-gated-agent-workflows",
+      "skillPath": "skills/build-evidence-gated-agent-workflows/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 72,
+        "approxTokens": 1389,
+        "references": [
+          "workflow-contracts.md"
+        ],
+        "scripts": [],
+        "testScripts": [],
+        "assets": [],
+        "hasExamples": false
+      }
+    },
+    {
+      "slug": "audit-agent-skill-packages",
+      "name": "audit-agent-skill-packages",
+      "displayName": "Audit Agent Skill Packages",
+      "shortDescription": "Audit skills before agents trust them",
+      "description": "Audit an Agent Skills package before installation, publication, or trust. Use when reviewing a SKILL.md directory, registry submission, or downloaded skill for Agent Skills specification compliance, prompt-injection and dangerous-instruction risk, exposed secrets or personal data, unsafe scripts, dependencies, symlinks or archives, excessive permissions, deterministic scan evidence, behavioral red-team coverage, or a scoped publish, block, or inconclusive decision.",
+      "defaultPrompt": "Use $audit-agent-skill-packages to review this skill package for specification, security, privacy, and behavioral risks.",
+      "invocation": "auto-or-explicit",
+      "category": "ai-systems-and-safety",
+      "order": 2,
+      "featured": true,
+      "painSolved": "Installing third-party SKILL.md packages blindly exposes coding agents to prompt injection, secret leakage, and unsafe scripts.",
+      "keyPrinciple": "Treat every skill package as untrusted input, separate static inspection from execution, and never promote an inconclusive scan to passed.",
+      "tags": [
+        "security",
+        "supply-chain",
+        "auditing",
+        "red-teaming"
+      ],
+      "demoPath": null,
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill audit-agent-skill-packages",
+      "skillPath": "skills/audit-agent-skill-packages/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 75,
+        "approxTokens": 1087,
+        "references": [
+          "review-gates.md"
+        ],
+        "scripts": [],
+        "testScripts": [],
+        "assets": [],
+        "hasExamples": false
+      }
+    },
+    {
+      "slug": "visual-tutor",
+      "name": "visual-tutor",
+      "displayName": "Visual Tutor",
+      "shortDescription": "Learn deeply with working examples and animation",
+      "description": "Teach a topic from first principles through advanced application with a researched, interactive lesson, working examples, and synchronized animated explanations. Use when someone wants deep understanding of how something works and how to build, apply, adapt, or debug it.",
+      "defaultPrompt": "Use $visual-tutor to teach me a topic from first principles with a working example and synchronized animation.",
+      "invocation": "auto-or-explicit",
+      "category": "thinking-and-learning",
+      "order": 3,
+      "featured": true,
+      "painSolved": "Text walls and static summaries rarely build genuine mental models of complex mechanisms.",
+      "keyPrinciple": "Pair first-principles explanations and runnable examples on the left with synchronized animated state transitions on the right, backed by usage tracking and verification.",
+      "tags": [
+        "learning",
+        "interactive",
+        "animation",
+        "python"
+      ],
+      "demoPath": "skills/visual-tutor/examples/agent-skills/index.html",
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill visual-tutor",
+      "skillPath": "skills/visual-tutor/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 89,
+        "approxTokens": 2557,
+        "references": [
+          "credit-rates.json",
+          "lesson-format.md",
+          "teaching-method.md",
+          "usage-tracking.md"
+        ],
+        "scripts": [
+          "build_lesson.py",
+          "usage_report.py"
+        ],
+        "testScripts": [
+          "test_build_lesson.py",
+          "test_usage_report.py"
+        ],
+        "assets": [
+          "lesson-shell.html"
+        ],
+        "hasExamples": true
+      }
+    },
+    {
+      "slug": "explorer",
+      "name": "explorer",
+      "displayName": "Explorer",
+      "shortDescription": "Map a topic, test it, and compare cost",
+      "description": "Explore a topic from a newcomer's 10,000-foot map through its boundaries, alternatives, and a simple proof of concept, then choose by cost and paid versus open source. Human-invoked only. Use when the user types /explorer or explicitly asks to run the explorer skill.",
+      "defaultPrompt": "Use $explorer to map this topic from the wide view through a simple proof of concept, then compare cost and paid versus open source.",
+      "invocation": "human-only",
+      "category": "thinking-and-learning",
+      "order": 4,
+      "featured": true,
+      "painSolved": "Tech evaluations often devolve into biased vendor comparisons with invented benchmarks and no clear way to test the shortlist.",
+      "keyPrinciple": "Draw the category boundary first, classify every claim by evidence class, design a discriminating proof of concept, and close on the exact volume where paid vs. open source flips.",
+      "tags": [
+        "architecture",
+        "evaluation",
+        "decision-making",
+        "poc"
+      ],
+      "demoPath": null,
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill explorer",
+      "skillPath": "skills/explorer/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 130,
+        "approxTokens": 1611,
+        "references": [
+          "example.md"
+        ],
+        "scripts": [],
+        "testScripts": [],
+        "assets": [],
+        "hasExamples": false
+      }
+    },
+    {
+      "slug": "deploy-nextjs-opennext-cloudflare",
+      "name": "deploy-nextjs-opennext-cloudflare",
+      "displayName": "Deploy Next.js with OpenNext",
+      "shortDescription": "Deploy Next.js safely to Cloudflare Workers",
+      "description": "Configure, migrate, review, or verify Next.js App Router applications deployed to Cloudflare Workers through @opennextjs/cloudflare. Use when adding OpenNext and Wrangler configuration, separating build-time public variables from Worker or backend-provider secrets, configuring assets, R2 incremental cache or service bindings, previewing Workers locally, hardening deployment checks, or diagnosing Cloudflare-specific build and runtime failures.",
+      "defaultPrompt": "Use $deploy-nextjs-opennext-cloudflare to configure and verify this Next.js app for a Cloudflare Workers deployment.",
+      "invocation": "auto-or-explicit",
+      "category": "production-shipping",
+      "order": 5,
+      "featured": false,
+      "painSolved": "Next.js on Cloudflare Workers breaks subtly when build-time NEXT_PUBLIC variables, Worker runtime secrets, and OpenNext bindings are conflated.",
+      "keyPrinciple": "Map every runtime boundary before editing Wrangler config, verify against current adapter docs, and capture post-deploy smoke evidence.",
+      "tags": [
+        "nextjs",
+        "cloudflare",
+        "opennext",
+        "deployment"
+      ],
+      "demoPath": null,
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill deploy-nextjs-opennext-cloudflare",
+      "skillPath": "skills/deploy-nextjs-opennext-cloudflare/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 63,
+        "approxTokens": 1223,
+        "references": [
+          "deployment-checklist.md"
+        ],
+        "scripts": [],
+        "testScripts": [],
+        "assets": [],
+        "hasExamples": false
+      }
+    },
+    {
+      "slug": "no-dash-style",
+      "name": "no-dash-style",
+      "displayName": "No Dash Style",
+      "shortDescription": "Write clear prose without unnecessary dashes",
+      "description": "Write or rewrite prose without hyphens, en dashes, or em dashes when the user requests this writing style. Use standard punctuation, clearer phrasing, or separate sentences while preserving technical syntax.",
+      "defaultPrompt": "Use $no-dash-style for the prose in this task while preserving technical syntax.",
+      "invocation": "auto-or-explicit",
+      "category": "writing-and-distribution",
+      "order": 6,
+      "featured": false,
+      "painSolved": "LLM-generated prose leans heavily on em dashes and unnecessary hyphens that make technical writing read like AI boilerplate.",
+      "keyPrinciple": "Eliminate connective dashes in prose using clearer sentence structure while strictly preserving CLI flags, paths, code, and technical identifiers.",
+      "tags": [
+        "writing",
+        "editing",
+        "style"
+      ],
+      "demoPath": null,
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill no-dash-style",
+      "skillPath": "skills/no-dash-style/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 31,
+        "approxTokens": 301,
+        "references": [],
+        "scripts": [],
+        "testScripts": [],
+        "assets": [],
+        "hasExamples": false
+      }
+    },
+    {
+      "slug": "article-poster-image",
+      "name": "article-poster-image",
+      "displayName": "Article Poster Image",
+      "shortDescription": "Create polished posters from your articles",
+      "description": "Turn an article, draft, or article URL into a polished social media poster. Use when the user wants an image to promote writing, with a supplied or established visual style.",
+      "defaultPrompt": "Use $article-poster-image to make a polished social poster for this article.",
+      "invocation": "auto-or-explicit",
+      "category": "writing-and-distribution",
+      "order": 7,
+      "featured": false,
+      "painSolved": "Promoting technical writing on social feeds usually produces either generic AI stock art or misquoted headlines.",
+      "keyPrinciple": "Distill one accurate central claim without inventing figures, quote exact typography verbatim, and inspect the rendered poster for legibility before delivery.",
+      "tags": [
+        "writing",
+        "design",
+        "social",
+        "images"
+      ],
+      "demoPath": null,
+      "installCommand": "npx skills add rakeshcheekatimala/skills --skill article-poster-image",
+      "skillPath": "skills/article-poster-image/SKILL.md",
+      "anatomy": {
+        "skillMdLines": 35,
+        "approxTokens": 759,
+        "references": [],
+        "scripts": [],
+        "testScripts": [],
+        "assets": [],
+        "hasExamples": false
+      }
+    }
+  ],
+  "caseStudies": [
+    {
+      "slug": "answerlint-maintainer",
+      "title": "AnswerLint Maintainer Skill",
+      "kind": "repo-specific-skill",
+      "summary": "A repository-scoped maintainer skill living inside AnswerLint that preserves deterministic AEO/GEO audit contracts, exit codes, zero-token TUI guarantees, and dependency supply-chain gates.",
+      "repoUrl": "https://github.com/rakeshcheekatimala/answerlint"
+    },
+    {
+      "slug": "pi-agent-lab",
+      "title": "Pi Coding Agent Internals Lab",
+      "kind": "interactive-lab",
+      "summary": "A hands-on local lab with an HTTP request observer and session inspector that demystifies the coding-agent loop from requirement to tool call, edit, test execution, and context reconstruction."
+    }
+  ]
+}

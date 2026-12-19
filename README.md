@@ -1,76 +1,111 @@
 # Skills
 
-Reusable Agent Skills distilled from real project work. Install them with the [skills CLI](https://github.com/vercel-labs/skills) for supported coding agents such as Codex, Claude Code, and Cursor.
+**Evidence-gated, deterministic Agent Skills distilled from real production work.**
 
-## Available skills
+Most agent instructions are vague prompt dumps. Every skill in this catalog is built around explicit contracts, progressive disclosure (lean `SKILL.md` entrypoints with lazy-loaded `references/`), deterministic verification where code beats LLM judgment, and clear trust boundaries.
 
-- [`answerlint-maintainer`](answerlint-maintainer/SKILL.md): Maintain and extend AnswerLint across audits, scoring, crawling, CLI commands, reports, `llms.txt`, the local TUI, CI, dependency security, releases, and capability documentation.
-- [`audit-agent-skill-packages`](audit-agent-skill-packages/SKILL.md): Audit skill packages for specification compliance, deterministic security and privacy findings, simulated behavioral risk, and scoped trust decisions.
-- [`build-evidence-gated-agent-workflows`](build-evidence-gated-agent-workflows/SKILL.md): Build agent workflows that collect attributable evidence, verify claims, apply deterministic gates, expose progress, and require approval before material side effects.
-- [`deploy-nextjs-opennext-cloudflare`](deploy-nextjs-opennext-cloudflare/SKILL.md): Configure and verify Next.js/OpenNext applications for Cloudflare Workers with correct runtime boundaries, bindings, previews, and deployment evidence.
-- [`no-dash-style`](no-dash-style/SKILL.md): Write or rewrite prose without unnecessary hyphens or dashes while preserving commands, code, paths, and technical names.
+Browse the interactive showcase at **[rakeshcheekatimala.space/skills](https://rakeshcheekatimala.space/skills)**, or install any skill directly with the [skills CLI](https://github.com/vercel-labs/skills) for Claude Code, Codex, Cursor, and other compatible agents.
 
-Each skill keeps its triggering metadata and core workflow in `SKILL.md`, with task-specific details loaded from `references/` only when needed.
+---
 
-## Browse and install
+## Quick start
 
-You need Node.js, npm (which includes `npx`), and Git.
-
-List the skills available in this repository without installing them:
+List all available skills without installing:
 
 ```bash
-npx skills add rakeshcheekatimala/skills --full-depth --list
+npx skills add rakeshcheekatimala/skills --list
 ```
 
-Install a skill for the current project:
+Install a single skill into the current project:
 
 ```bash
-npx skills add rakeshcheekatimala/skills --full-depth --skill no-dash-style
+npx skills add rakeshcheekatimala/skills --skill build-evidence-gated-agent-workflows
 ```
 
-Install it for your user account across projects:
+Install a skill globally across projects:
 
 ```bash
-npx skills add rakeshcheekatimala/skills --full-depth --skill no-dash-style --global
+npx skills add rakeshcheekatimala/skills --skill visual-tutor --global
 ```
 
-Replace `no-dash-style` with any name in the catalog above. Use `--agent codex`, `--agent claude-code`, or another supported agent to choose a specific target. Without an explicit target, the installer detects agents or prompts you to choose. Keep `--full-depth` to include the skill folders directly under the repository root.
+Target a specific agent with `--agent claude-code`, `--agent codex`, or `--agent cursor`. Without `--agent`, the CLI detects installed agents or prompts you to choose.
 
-Check your global installations:
+---
 
-```bash
-npx skills ls -g
-```
+## Catalog
 
-Global destinations depend on the agent. Common defaults are `~/.codex/skills/`, `~/.claude/skills/`, and `~/.cursor/skills/`. With symlink installation, these locations may point to a shared copy. The installer reports the actual destinations.
+### AI Systems & Safety
 
-## Use a skill
+| Skill | What it does | Install |
+|---|---|---|
+| [`build-evidence-gated-agent-workflows`](skills/build-evidence-gated-agent-workflows/SKILL.md) | Design and implement agent workflows with attributable evidence, deterministic code gates, observable state, and human approval before external side effects. | `npx skills add rakeshcheekatimala/skills --skill build-evidence-gated-agent-workflows` |
+| [`audit-agent-skill-packages`](skills/audit-agent-skill-packages/SKILL.md) | Audit third-party `SKILL.md` packages for spec compliance, prompt injection, secret leakage, unsafe scripts, and simulated behavioral risk before trusting them. | `npx skills add rakeshcheekatimala/skills --skill audit-agent-skill-packages` |
 
-Ask your agent to use the installed skill, for example:
+### Technical Thinking & Learning
+
+| Skill | What it does | Install |
+|---|---|---|
+| [`visual-tutor`](skills/visual-tutor/SKILL.md) | Teach any topic from first principles through advanced application with researched explanations, runnable examples, usage tracking, and synchronized animated diagrams. Includes a [15-concept agent-skills lesson](skills/visual-tutor/examples/agent-skills/index.html). | `npx skills add rakeshcheekatimala/skills --skill visual-tutor` |
+| [`explorer`](skills/explorer/SKILL.md) | Human-invoked (`/explorer`) technical evaluation: category map, boundaries, shortlisted alternatives, discriminating proof of concept, and paid vs. open source cost flip point. | `npx skills add rakeshcheekatimala/skills --skill explorer` |
+
+### Production Shipping
+
+| Skill | What it does | Install |
+|---|---|---|
+| [`deploy-nextjs-opennext-cloudflare`](skills/deploy-nextjs-opennext-cloudflare/SKILL.md) | Configure and verify Next.js App Router apps on Cloudflare Workers via `@opennextjs/cloudflare` with clean build-time vs. runtime secret boundaries and smoke evidence. | `npx skills add rakeshcheekatimala/skills --skill deploy-nextjs-opennext-cloudflare` |
+
+### Writing & Distribution
+
+| Skill | What it does | Install |
+|---|---|---|
+| [`no-dash-style`](skills/no-dash-style/SKILL.md) | Write or rewrite prose without unnecessary hyphens or em dashes while strictly preserving CLI flags, code, paths, and technical names. | `npx skills add rakeshcheekatimala/skills --skill no-dash-style` |
+| [`article-poster-image`](skills/article-poster-image/SKILL.md) | Distill an article or draft into a sharp, accurate social media poster with verbatim typography checks and optional style presets. | `npx skills add rakeshcheekatimala/skills --skill article-poster-image` |
+
+---
+
+## Using installed skills
+
+Invoke a skill explicitly in your agent chat (syntax varies slightly by host, such as `$skill-name` in Codex or `/skill-name` in Cursor and Claude Code):
 
 ```text
-Use the no-dash-style skill for the prose in this task. Preserve technical syntax.
+Use $build-evidence-gated-agent-workflows to design a research and PR-review pipeline with deterministic quality gates.
 ```
 
-Installation makes a skill available; it does not force the agent to apply it to every response. Some skills describe workflows that require tools or services available in the target environment. See the [CLI documentation](https://github.com/vercel-labs/skills) for supported agents and options.
-
-## Maintain this catalog
-
-Keep one folder per skill with a `SKILL.md` that begins with YAML metadata:
-
-```yaml
----
-name: example-skill
-description: Explain what the skill does and when to use it.
----
+```text
+Use $visual-tutor to teach me how the JavaScript event loop works with a runnable example.
 ```
 
-The `name` should match its folder. Add a catalog link above whenever you add a skill. Optional `agents/openai.yaml` files provide display metadata for compatible interfaces.
+```text
+/explorer for ticket routing models. I need a low-cost option that stays consistent, and I can run a small proof of concept.
+```
 
-Before publishing, run from the repository root:
+> `explorer` sets `disable-model-invocation: true`, so it runs only when you invoke it explicitly and never hijacks ambient research questions.
+
+---
+
+## Architecture & quality gates
+
+This repository dogfoods its own engineering standards on every push and pull request (`.github/workflows/validate.yml`):
+
+- **Spec & hygiene validation (`node scripts/validate.mjs`)**: Verifies folder-to-frontmatter naming, `agents/openai.yaml` metadata, `catalog.meta.json` alignment, out-of-root symlinks, hardcoded local paths, and secret patterns.
+- **Machine-readable catalog (`catalog.json`)**: Generated from `skills/` and `catalog.meta.json` via `node scripts/build-catalog.mjs` so external consumers (including [rakeshcheekatimala.space/skills](https://rakeshcheekatimala.space/skills)) stay in sync with zero duplication.
+- **Automated unit tests**: Runs `visual-tutor`'s Python test suite (`python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py"`).
+
+### Maintain this catalog
+
+1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name` matching folder name, concise `description`) and `skills/<skill-name>/agents/openai.yaml`.
+2. Add the skill's editorial metadata to `catalog.meta.json`.
+3. Regenerate `catalog.json` and run all checks:
 
 ```bash
-npx skills add . --full-depth --list
+node scripts/build-catalog.mjs
+node scripts/validate.mjs
+python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py" -v
+npx skills add . --list
 ```
 
-Confirm that every intended skill appears without metadata warnings. Commit and push the changed files to GitHub, then rerun the repository listing command above. Remote installs read the published repository, so local edits are unavailable to other users until they are pushed. An npm package is not required.
+---
+
+## License
+
+[MIT](LICENSE)

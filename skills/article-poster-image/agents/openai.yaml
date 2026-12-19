@@ -1,0 +1,4 @@
+interface:
+  display_name: "Article Poster Image"
+  short_description: "Create polished posters from your articles"
+  default_prompt: "Use $article-poster-image to make a polished social poster for this article."
