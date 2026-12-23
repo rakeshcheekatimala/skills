@@ -52,6 +52,7 @@ Target a specific agent with `--agent claude-code`, `--agent codex`, or `--agent
 
 | Skill | What it does | Install |
 |---|---|---|
+| [`release-check`](skills/release-check/SKILL.md) | Verify a change, PR or release using each project's own checks. [Quick start and GIF](skills/release-check/README.md) | [Install and start](#install-and-start-release-check) |
 | [`deploy-nextjs-opennext-cloudflare`](skills/deploy-nextjs-opennext-cloudflare/SKILL.md) | Configure and verify Next.js App Router apps on Cloudflare Workers via `@opennextjs/cloudflare` with clean build-time vs. runtime secret boundaries and smoke evidence. | `npx skills add rakeshcheekatimala/skills --skill deploy-nextjs-opennext-cloudflare` |
 
 ### Writing & Distribution
@@ -64,6 +65,30 @@ Target a specific agent with `--agent claude-code`, `--agent codex`, or `--agent
 ---
 
 ## Using installed skills
+
+### Install and start Release Check
+
+Release Check uses your project's existing checks to show whether a change is ready to ship. This example checks that `shout hello` prints `HELLO` and catches a version that prints lowercase even though the command exits successfully.
+
+![Release Check demo showing the Codex prompt, the planned output, a passing run, and a failing run](skills/release-check/assets/release-check-demo.gif)
+
+Install from the catalog root if the skill is missing from Codex.
+
+```sh
+npx skills add . --skill release-check --agent codex --global
+```
+
+Open your project in a new Codex session. Paste this into **Codex chat**.
+
+```text
+$release-check Run full release verification for this project. Show the commands, results, evidence and anything blocking release. Do not deploy.
+```
+
+To preview the checks first, send `$release-check Plan the checks for this project without running code.` A plan leaves execution for your next request.
+
+Follow the [Release Check guide](skills/release-check/README.md) to run the example yourself and understand the results.
+
+### Other skills
 
 Invoke a skill explicitly in your agent chat (syntax varies slightly by host, such as `$skill-name` in Codex or `/skill-name` in Cursor and Claude Code):
 
@@ -89,7 +114,7 @@ This repository dogfoods its own engineering standards on every push and pull re
 
 - **Spec & hygiene validation (`node scripts/validate.mjs`)**: Verifies folder-to-frontmatter naming, `agents/openai.yaml` metadata, `catalog.meta.json` alignment, out-of-root symlinks, hardcoded local paths, and secret patterns.
 - **Machine-readable catalog (`catalog.json`)**: Generated from `skills/` and `catalog.meta.json` via `node scripts/build-catalog.mjs` so external consumers (including [rakeshcheekatimala.space/skills](https://rakeshcheekatimala.space/skills)) stay in sync with zero duplication.
-- **Automated unit tests**: Runs `visual-tutor`'s Python test suite (`python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py"`).
+- **Automated unit tests**: Runs the core `release-check` tests and `visual-tutor`'s Python test suite (`python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py"`).
 
 ### Maintain this catalog
 
@@ -101,6 +126,7 @@ This repository dogfoods its own engineering standards on every push and pull re
 node scripts/build-catalog.mjs
 node scripts/validate.mjs
 python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py" -v
+python3 -m unittest discover -s skills/release-check/scripts -p "test_*.py" -v
 npx skills add . --list
 ```
 

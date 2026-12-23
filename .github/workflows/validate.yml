@@ -33,3 +33,6 @@ jobs:
 
       - name: Run visual-tutor Python unit tests
         run: python3 -m unittest discover -s skills/visual-tutor/scripts -p "test_*.py" -v
+
+      - name: Run release-check evidence tests
+        run: python3 -m unittest discover -s skills/release-check/scripts -p "test_*.py" -v

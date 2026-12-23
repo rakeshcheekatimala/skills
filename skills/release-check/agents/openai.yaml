@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Check"
+  short_description: "Verify releases using each project’s own tests and evidence"
+  default_prompt: "Use $release-check to verify this project for release and report failures, missing checks and evidence."

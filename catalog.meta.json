@@ -24,7 +24,7 @@
     {
       "id": "production-shipping",
       "label": "Production Shipping",
-      "description": "Hardened deployment workflows with explicit runtime and secret boundaries."
+      "description": "Release verification and deployment workflows with explicit evidence and runtime boundaries."
     },
     {
       "id": "writing-and-distribution",
@@ -65,6 +65,15 @@
       "painSolved": "Tech evaluations often devolve into biased vendor comparisons with invented benchmarks and no clear way to test the shortlist.",
       "keyPrinciple": "Draw the category boundary first, classify every claim by evidence class, design a discriminating proof of concept, and close on the exact volume where paid vs. open source flips.",
       "tags": ["architecture", "evaluation", "decision-making", "poc"]
+    },
+    "release-check": {
+      "category": "production-shipping",
+      "order": 8,
+      "featured": true,
+      "painSolved": "A green build can hide skipped checks, stale evidence or untested consumers. Repeating full builds during every edit also wastes time.",
+      "keyPrinciple": "Use focused checks during development and require fresh evidence for every applicable target before release.",
+      "demoPath": "skills/release-check/assets/workflow.html",
+      "tags": ["release", "testing", "quality", "automation"]
     },
     "deploy-nextjs-opennext-cloudflare": {
       "category": "production-shipping",
