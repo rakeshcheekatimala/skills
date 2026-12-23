@@ -144,6 +144,7 @@ export function buildCatalog() {
       keyPrinciple: skillMeta.keyPrinciple,
       tags: skillMeta.tags || [],
       demoPath: skillMeta.demoPath || null,
+      guidePath: fs.existsSync(path.join(skillDir, "README.md")) ? `skills/${slug}/README.md` : null,
       installCommand: `npx skills add ${meta.repository} --skill ${slug}`,
       skillPath: `skills/${slug}/SKILL.md`,
       anatomy: {

@@ -55,6 +55,7 @@
         "safety"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill build-evidence-gated-agent-workflows",
       "skillPath": "skills/build-evidence-gated-agent-workflows/SKILL.md",
       "anatomy": {
@@ -89,6 +90,7 @@
         "red-teaming"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill audit-agent-skill-packages",
       "skillPath": "skills/audit-agent-skill-packages/SKILL.md",
       "anatomy": {
@@ -123,6 +125,7 @@
         "python"
       ],
       "demoPath": "skills/visual-tutor/examples/agent-skills/index.html",
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill visual-tutor",
       "skillPath": "skills/visual-tutor/SKILL.md",
       "anatomy": {
@@ -168,6 +171,7 @@
         "poc"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill explorer",
       "skillPath": "skills/explorer/SKILL.md",
       "anatomy": {
@@ -202,6 +206,7 @@
         "deployment"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill deploy-nextjs-opennext-cloudflare",
       "skillPath": "skills/deploy-nextjs-opennext-cloudflare/SKILL.md",
       "anatomy": {
@@ -235,6 +240,7 @@
         "style"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill no-dash-style",
       "skillPath": "skills/no-dash-style/SKILL.md",
       "anatomy": {
@@ -267,6 +273,7 @@
         "images"
       ],
       "demoPath": null,
+      "guidePath": null,
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill article-poster-image",
       "skillPath": "skills/article-poster-image/SKILL.md",
       "anatomy": {
@@ -299,6 +306,7 @@
         "automation"
       ],
       "demoPath": "skills/release-check/assets/workflow.html",
+      "guidePath": "skills/release-check/README.md",
       "installCommand": "npx skills add rakeshcheekatimala/skills --skill release-check",
       "skillPath": "skills/release-check/SKILL.md",
       "anatomy": {

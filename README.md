@@ -88,6 +88,12 @@ To preview the checks first, send `$release-check Plan the checks for this proje
 
 Follow the [Release Check guide](skills/release-check/README.md) to run the example yourself and understand the results.
 
+### Publish a skill to the portfolio
+
+Add the skill and its catalog metadata in the same change. Run `node scripts/build-catalog.mjs` and commit the generated catalog. If the skill has a `README.md`, the website links to it automatically. Set `demoPath` in `catalog.meta.json` when the skill includes a demo.
+
+After each push to `main`, **Validate Skills** checks the public catalog and every skill detail page. It verifies the listing, install command, source, guide and demo links where applicable, and the canonical URL. It allows time for the website cache to refresh and fails if the expected pages still differ. To check the current website yourself, run `python3 scripts/verify-portfolio.py` from this repository.
+
 ### Other skills
 
 Invoke a skill explicitly in your agent chat (syntax varies slightly by host, such as `$skill-name` in Codex or `/skill-name` in Cursor and Claude Code):

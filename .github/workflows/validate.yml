@@ -36,3 +36,23 @@ jobs:
 
       - name: Run release-check evidence tests
         run: python3 -m unittest discover -s skills/release-check/scripts -p "test_*.py" -v
+
+  verify-portfolio:
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    concurrency:
+      group: skills-publication
+      cancel-in-progress: true
+    steps:
+      - name: Checkout published catalog
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the public portfolio after cache refresh
+        run: python3 scripts/verify-portfolio.py --wait-seconds 900
